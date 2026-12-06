@@ -1,0 +1,82 @@
+esphome:
+  name: esp32s3-dymo-bridge
+  friendly_name: "ESP32-S3 Puente DYMO 450"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  framework:
+    type: esp-idf # Obligatorio para USB Host en ESP32-S3
+
+# Habilita PSRAM octal (necesario para la velocidad de 400-700 KB/s de airusb en placas N16R8/N8R8)
+psram:
+  mode: octal
+  speed: 80MHz
+
+# Registro de logs detallado (UART0 libre para depuración; web_server para verlos por navegador)
+logger:
+  level: DEBUG
+  baud_rate: 115200
+  hardware_uart: UART0
+  logs:
+    wifi: INFO
+    api: INFO
+    usbip: DEBUG
+
+# Interfaz web con consola de logs en vivo (http://192.168.1.100)
+web_server:
+  port: 80
+  version: 3
+  log: true
+
+# Portal cautivo para el modo Punto de Acceso de respaldo
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap_timeout: 30s
+
+  # IP Estática para que el Add-on de HAOS siempre la encuentre
+  manual_ip:
+    static_ip: 192.168.50.100
+    gateway: 192.168.50.254
+    subnet: 255.255.255.0
+    dns1: 192.168.50.254
+  # Red Wi-Fi de rescate si pierde conexión con tu router
+  ap:
+    ssid: "ESP32-Dymo-Rescate"
+    password: "password1234"
+
+# Descarga directa del componente USB/IP de AirUSB al compilar
+external_components:
+  - source:
+      type: git
+      url: https://github.com/M-Abozaid/airusb
+      ref: main
+    components: [ usbip ]
+
+# Activa el servidor USB/IP en el puerto TCP 3240
+usbip:
+
+# Sensores y controles de diagnóstico
+binary_sensor:
+  - platform: status
+    name: "Estado Puente DYMO"
+
+sensor:
+  - platform: wifi_signal
+    name: "Señal WiFi DYMO Bridge"
+    update_interval: 60s
+
+button:
+  - platform: restart
+    name: "Reiniciar ESP32 DYMO"
