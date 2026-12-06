@@ -167,6 +167,13 @@ Para monitorizar el estado de la impresora (lista, sin papel, sin conexión) o i
  │ DYMO LabelWriter  │◄── [Transformador 24V]
  │        450        │    (Enchufe pared 230V)
  └───────────────────┘
+
+
+
+
+
+
+
 <img width="1408" height="768" alt="image_d3d9f122" src="https://github.com/user-attachments/assets/f9b2e292-45e5-401c-98e6-a9f3afcdd204" />
 
 
