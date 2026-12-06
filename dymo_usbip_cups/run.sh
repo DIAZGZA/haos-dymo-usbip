@@ -6,10 +6,14 @@ INTERVAL=$(bashio::config 'check_interval')
 
 bashio::log.info "Iniciando puente USB/IP + CUPS hacia ESP32-S3 (${SERVER_IP})..."
 
-modprobe vhci-hcd 2>/dev/null || true
+# Intentar cargar el módulo vhci-hcd mostrando cualquier error en el log
+if ! modprobe vhci-hcd; then
+    bashio::log.warning "modprobe vhci-hcd devolvió un error. Comprobando módulos disponibles..."
+    uname -a
+fi
 
-if [ ! -d "/sys/devices/platform/vhci_hcd.0" ]; then
-    bashio::log.fatal "El kernel de HAOS no soporta vhci_hcd."
+if [ ! -d "/sys/devices/platform/vhci_hcd.0" ] && [ ! -d "/sys/bus/platform/drivers/vhci_hcd" ]; then
+    bashio::log.fatal "El kernel de HAOS no tiene compilado ni cargado vhci_hcd (USB/IP)."
     exit 1
 fi
 
