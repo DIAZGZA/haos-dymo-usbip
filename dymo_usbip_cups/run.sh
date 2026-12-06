@@ -1,4 +1,4 @@
-#!/usr/bin/with-env bashio
+#!/command/with-contenv bashio
 
 SERVER_IP=$(bashio::config 'server_ip')
 BUS_ID=$(bashio::config 'bus_id')
