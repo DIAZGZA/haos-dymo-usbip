@@ -1,6 +1,6 @@
 name: "DYMO Wi-Fi Bridge (USB/IP + CUPS)"
 description: "Conecta una impresora DYMO remota vía ESP32-S3 USB/IP y la comparte por red con CUPS"
-version: "1.0.0"
+version: "1.0.2"
 slug: "dymo_usbip_cups"
 init: false
 arch:
