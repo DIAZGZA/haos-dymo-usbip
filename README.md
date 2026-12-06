@@ -147,29 +147,107 @@ Para monitorizar el estado de la impresora (lista, sin papel, sin conexión) o i
 * **La etiqueta sale cortada o mal alineada:**
   * Entra en `http://<IP-DE-HOME-ASSISTANT>:631/printers/DYMO_LabelWriter_450` > **Administration** > **Set Default Options** y verifica que el tamaño de etiqueta (**Media Size**) coincide con el código impreso en el tubo de cartón de tu rollo DYMO.
  
-                     [Antena Wi-Fi 2.4 GHz]
-            │
-      (Conector IPEX)
-            │
-  ┌─────────┴───────────────────────────┐
-  │       ESP32-S3-DevKitC-1            │
-  │                                     │
-  │  [Puerto USB]         [Puerto COM]  │
-  └───────┬─────────────────────┬───────┘
-          │                     │
-  (Adaptador OTG)       (Cable USB-C normal)
-   USB-C ──► USB-A              │
-          │                     ▼
-  (Cable USB-B DYMO)   [Cargador 5V / 1A+]
-          │            (Enchufe pared 230V)
-          ▼
- ┌───────────────────┐
- │ DYMO LabelWriter  │◄── [Transformador 24V]
- │        450        │    (Enchufe pared 230V)
- └───────────────────┘
 
 
 
+<img width="402" height="469" alt="diagram" src="https://github.com/user-attachments/assets/34c990aa-2b61-4ad0-abc0-943069d31066" /><svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 469" width="402" height="469" id="m675388__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-heading{font-size:14px;font-weight:600}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m675388__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-text:#1f1f1f;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m675388__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-text:#e3e3e3;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m675388__root .outer-box{fill:var(--m-text);stroke:var(--m-node-stroke);stroke-width:1.75px;fill-opacity:0.06}#m675388__root .rect-pill,#m675388__root .stadium-pill{fill:var(--m-bg);stroke:var(--m-node-stroke);stroke-width:1.5px}#m675388__root .header-text{fill:var(--m-text);font-size:14px;font-weight:600;white-space:pre}#m675388__root .label-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}#m675388__root .arrow-line,#m675388__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m675388__root .annotation-text{fill:var(--m-text);font-size:12px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#m675388__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="m675388__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-group shape outer cluster" id="m675388__group__g0" data-role="group">
+      <rect x="23.5" y="102" width="331.5" height="110" class="m-shape outer-box"/>
+      <text x="185" y="135" class="m-label t-heading header-text" text-anchor="middle">ESP32-S3-DevKitC-1</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m675388__node__n1" data-role="step">
+      <rect x="15" y="366" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="399" class="m-label t-heading header-text" text-anchor="middle">DYMO LabelWriter</text>
+      <text x="100" y="421" class="m-label t-heading header-text" text-anchor="middle">450</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n2" data-role="step">
+      <rect x="25.5" y="15" width="183" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="117" y="25" class="m-label t-label label-text" text-anchor="middle">Antena Wi-Fi 2.4 GHz</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n3" data-role="step">
+      <rect x="52.55" y="59" width="137.4" height="20" rx="10" ry="10" class="m-shape stadium-pill"/>
+      <text x="121.25" y="69" class="m-label t-label label-text" text-anchor="middle">Conector IPEX</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n4" data-role="step">
+      <rect x="51" y="169" width="98" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="100" y="179" class="m-label t-label label-text" text-anchor="middle">Puerto USB</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n5" data-role="step">
+      <rect x="229.5" y="169" width="98" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="278.5" y="179" class="m-label t-label label-text" text-anchor="middle">Puerto COM</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n6" data-role="step">
+      <rect x="18.55" y="235" width="137.4" height="20" rx="10" ry="10" class="m-shape stadium-pill"/>
+      <text x="87.25" y="245" class="m-label t-label label-text" text-anchor="middle">Adaptador OTG</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n7" data-role="step">
+      <rect x="207.3" y="235" width="176.4" height="20" rx="10" ry="10" class="m-shape stadium-pill"/>
+      <text x="295.5" y="245" class="m-label t-label label-text" text-anchor="middle">Cable USB-C normal</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n8" data-role="step">
+      <rect x="19.6" y="301" width="160.8" height="20" rx="10" ry="10" class="m-shape stadium-pill"/>
+      <text x="100" y="311" class="m-label t-label label-text" text-anchor="middle">Cable USB-B DYMO</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n9" data-role="step">
+      <rect x="204" y="301" width="157.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="282.75" y="311" class="m-label t-label label-text" text-anchor="middle">Cargador 5V / 1A+</text>
+    </g>
+    <g class="m-node shape inner" id="m675388__node__n10" data-role="step">
+      <rect x="229.5" y="389" width="157.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="308.25" y="399" class="m-label t-label label-text" text-anchor="middle">Transformador 24V</text>
+    </g>
+    <g class="m-edge" id="m675388__edge__n6__a1__0" data-role="connector">
+      <line x1="83" y1="267" x2="107.15" y2="267" class="m-path arrow-line" marker-end="url(#m675388__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n10__n1__0" data-role="connector">
+      <line x1="229.5" y1="399" x2="194.85" y2="399" class="m-path arrow-line" marker-end="url(#m675388__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n4__n6__0" data-role="connector">
+      <line x1="95.75" y1="212" x2="95.75" y2="235" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n6__n8__0" data-role="connector">
+      <line x1="95.75" y1="255" x2="95.75" y2="301" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n8__n1__0" data-role="connector">
+      <line x1="95.75" y1="321" x2="95.75" y2="364.65" class="m-path arrow-line" marker-end="url(#m675388__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n2__n3__0" data-role="connector">
+      <line x1="112.75" y1="35" x2="112.75" y2="59" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n3__n4__0" data-role="connector">
+      <line x1="112.75" y1="79" x2="112.75" y2="102" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n5__n7__0" data-role="connector">
+      <line x1="282.75" y1="212" x2="282.75" y2="235" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m675388__edge__n7__n9__0" data-role="connector">
+      <line x1="282.75" y1="267" x2="282.75" y2="299.65" class="m-path arrow-line" marker-end="url(#m675388__mk-arrow)"/>
+    </g>
+    <g class="m-node m-note" id="m675388__note__a0" data-role="annotation">
+      <text x="32" y="267" class="m-label t-label annotation-text" text-anchor="start">USB-C</text>
+    </g>
+    <g class="m-node m-note" id="m675388__note__a1" data-role="annotation">
+      <text x="117" y="267" class="m-label t-label annotation-text" text-anchor="start">USB-A</text>
+    </g>
+    <g class="m-node m-note" id="m675388__note__a2" data-role="annotation">
+      <text x="202" y="333" class="m-label t-label annotation-text" text-anchor="start">(Enchufe pared 230V)</text>
+    </g>
+    <g class="m-node m-note" id="m675388__note__a3" data-role="annotation">
+      <text x="227.5" y="421" class="m-label t-label annotation-text" text-anchor="start">(Enchufe pared 230V)</text>
+    </g>
+  </g>
+</svg>
 
 
 
