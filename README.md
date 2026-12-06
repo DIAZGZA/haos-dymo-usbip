@@ -146,3 +146,29 @@ Para monitorizar el estado de la impresora (lista, sin papel, sin conexión) o i
   * Verifica que puedes acceder a `http://192.168.1.100` desde tu navegador y que no hay ningún otro PC conectado al puerto `3240` del ESP32 (USB/IP solo permite un cliente conectado simultáneamente).
 * **La etiqueta sale cortada o mal alineada:**
   * Entra en `http://<IP-DE-HOME-ASSISTANT>:631/printers/DYMO_LabelWriter_450` > **Administration** > **Set Default Options** y verifica que el tamaño de etiqueta (**Media Size**) coincide con el código impreso en el tubo de cartón de tu rollo DYMO.
+ 
+                     [Antena Wi-Fi 2.4 GHz]
+            │
+      (Conector IPEX)
+            │
+  ┌─────────┴───────────────────────────┐
+  │       ESP32-S3-DevKitC-1            │
+  │                                     │
+  │  [Puerto USB]         [Puerto COM]  │
+  └───────┬─────────────────────┬───────┘
+          │                     │
+  (Adaptador OTG)       (Cable USB-C normal)
+   USB-C ──► USB-A              │
+          │                     ▼
+  (Cable USB-B DYMO)   [Cargador 5V / 1A+]
+          │            (Enchufe pared 230V)
+          ▼
+ ┌───────────────────┐
+ │ DYMO LabelWriter  │◄── [Transformador 24V]
+ │        450        │    (Enchufe pared 230V)
+ └───────────────────┘
+<img width="1408" height="768" alt="image_d3d9f122" src="https://github.com/user-attachments/assets/f9b2e292-45e5-401c-98e6-a9f3afcdd204" />
+
+
+
+
